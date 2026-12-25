@@ -117,9 +117,11 @@ input[type=range]{accent-color:#a78bfa!important}
  .track{align-items:flex-start}.track .price{white-space:normal;text-align:right}
 }
 
+.demo-sign-in{display:inline-flex;align-items:center;padding:12px 16px;border:1px solid var(--line);border-radius:15px;color:inherit;font-weight:700;text-decoration:none}
+.demo-sign-in:hover,.demo-sign-in:focus-visible{border-color:var(--pink)}
 </style></head>
 <body><div class="wrap">
-<header class="top"><div><div class="brand">M<span>A</span>B</div><div class="tag">Music Auction Battle · MVP 2.3</div></div><div class="row"><span class="pill" id="aiMode">Offline Nova</span><button class="ghost" onclick="configureAI()">Private AI setup</button><span class="pill">DEMO MODE</span><span class="pill">No real money · No Spotify connection</span></div></header>
+<header class="top"><div><div class="brand">M<span>A</span>B</div><div class="tag">Music Auction Battle · MVP 2.3</div></div><div class="row"><span class="pill" id="aiMode">Offline Nova</span><a class="ghost demo-sign-in" href="https://mab-ai-engine.tanish13.workers.dev/mab-sign-in#player" target="_blank" rel="noopener">Player sign-in</a><a class="ghost demo-sign-in" href="https://mab-ai-engine.tanish13.workers.dev/mab-sign-in#host" target="_blank" rel="noopener">Host sign-in</a><span class="pill">DEMO MODE</span><span class="pill">No real money · No Spotify connection</span></div></header>
 <section class="hero"><div class="tag">Build your lineup. Win the matchup.</div><h1>Music is the arena.</h1><p>Choose your lane, enter the auction, spend your $20 wisely, then put your five-song lineup head-to-head. This prototype demonstrates the core game loop.</p><div class="row"><div class="stat"><b>$20</b><span class="small muted">Starting budget</span></div><div class="stat"><b>5</b><span class="small muted">Starting songs</span></div><div class="stat"><b>7</b><span class="small muted">Matchup maximum</span></div></div></section>
 <div class="panel" style="margin:14px 0"><div class="tag">MAB / AUDIO MODE</div><div class="row" style="margin:8px 0"><button id="audioToggle" onclick="toggleMusic()">Enable music</button><button onclick="document.getElementById('audioFiles').click()">Import songs</button><input id="audioFiles" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" multiple hidden onchange="importMusic(this.files)"><button onclick="document.getElementById('audioAssign').click()">Attach to selected song</button><input id="audioAssign" type="file" accept="audio/*,.mp3,.m4a,.wav,.ogg,.flac" hidden onchange="assignMusic(this)"><label>Volume <input type="range" min="0" max="100" value="65" oninput="musicVolume=Number(this.value)/100;music.volume=musicVolume"></label><button onclick="music.muted=!music.muted;this.textContent=music.muted?'Unmute':'Mute'">Mute</button></div><div id="audioStatus" class="small muted" aria-live="polite">Import permitted audio named Artist - Song.mp3, or attach a file to the current song. Files stay in this browser session.</div><audio id="musicPlayer" preload="none" controls style="width:100%;margin-top:8px"></audio></div><div class="progress"><div id="progress"></div></div>
 <section id="s1" class="step active"><div class="grid"><div class="panel"><div class="tag">01 / matchmaking</div><h2>Choose your main genre</h2><p class="muted">You only get matched with someone who selected the same main genre.</p><div id="genres" class="choices"></div><div class="row" style="margin-top:18px"><button class="primary" onclick="toStep2()">Find opponent →</button></div></div><aside class="panel"><h2>Your match</h2><div class="notice">Opponent found: <b>DJ Nova</b></div><p class="muted small">Demo opponent · plays the same main genre · automated bids and lineup decisions.</p><div class="stat"><b id="genreStat">Rap</b><span class="small muted">Selected genre</span></div></aside></div></section>
@@ -152,7 +154,7 @@ input[type=range]{accent-color:#a78bfa!important}
 <button class="danger" onclick="passBid()">Pass</button>
 </div>
 <div class="row" style="margin-top:8px"><span class="small muted" id="bidLimit">You can bid up to $20</span><span class="small muted" id="auctionTurn">Your turn to open</span></div><div class="notice" id="auctionMessage">Win five starting songs. Nova is bidding automatically.</div></div><aside><h2>Starting lineup</h2><div class="lineup" id="lineup"></div><h2 style="margin-top:18px">Nova's lineup</h2><div class="lineup" id="oppLineup"></div><div class="log" id="log"></div></aside></div></div></section>
-<section id="s4" class="step"><div class="panel"><div class="tag">04 / bonus strategy</div><h2>Your starting five are set.</h2><p class="muted">Bonus entitlement is calculated only after completing all five starting songs: one bonus slot for every complete $4 remaining. The same rule applies to DJ Nova.</p><div class="row"><div class="stat"><b id="leftover">$0</b><span class="small muted">Money remaining</span></div><div class="stat"><b id="bonusCount">0</b><span class="small muted">Bonus slots earned</span></div></div><div id="bonusComparison"></div><div id="bonusArea"></div><div class="row" style="margin-top:15px"><button class="primary" onclick="startJudging()">Go to head-to-head judging →</button></div></div></section>
+<section id="s4" class="step"><div class="panel"><div class="tag">04 / bonus strategy</div><h2>Your starting five are set.</h2><p class="muted">Bonus entitlement is calculated only after completing all five starting songs: one bonus slot for every complete $4 remaining. The same rule applies to DJ Nova.</p><div class="row"><div class="stat"><b id="leftover">$0</b><span class="small muted">Money remaining</span></div><div class="stat"><b id="bonusCount">0</b><span class="small muted">Bonus slots earned</span></div></div><div id="bonusComparison"></div><div id="bonusArea"></div><div class="row" style="margin-top:15px"><a class="ghost demo-sign-in" href="https://mab-ai-engine.tanish13.workers.dev/mab-sign-in#player" target="_blank" rel="noopener">Sign in to play with head-to-head judging →</a></div></div></section>
 <section id="s5" class="step"><div class="panel"><div class="tag">05 / head-to-head</div><h2>Matchup scorecard</h2><p class="muted">Cloudflare judge 2.4.1 uses provisional MVP profiles. Each category is worth 20%.</p><div id="matchups"></div><div class="row" style="margin-top:16px"><button class="primary" onclick="nextMatch()" id="nextMatchBtn">Next matchup →</button><button class="ghost" onclick="restart()">Restart demo</button></div><div id="finalResult" class="notice hidden"></div></div></section>
 <div class="footer">MAB is an independent concept prototype. Sample tracks, opponent actions and judging scores are illustrative, not live Spotify data or a Spotify partnership.</div>
 </div>
@@ -455,11 +457,7 @@ function novaStrategy(song){
 function novaBidCeiling(song){return novaStrategy(song).ceiling;}
 let aiToken='', aiMatchId=0, aiHistory=[];
 const AI_ENDPOINT='https://mab-ai-engine.tanish13.workers.dev/api/ai-decision';
-function configureAI(){
- const token=prompt('Private developer demo only. Enter your MAB access token (not your OpenAI key). Leave blank to use offline Nova.');
- if(token===null)return;
- aiToken=token.trim(); $('aiMode').textContent=aiToken?'Live AI requested (offline fallback available)':'Offline Nova';
-}
+
 async function novaAction(){
  if(!current||auctionClosed||turn!=='nova'||!playerCanBid('nova'))return;
  if(!aiToken){novaLocalAction();return;}
@@ -670,7 +668,7 @@ const JUDGE_ENDPOINT=AI_ENDPOINT.replace('/api/ai-decision','/api/judge');
 async function startJudging(){
  if(bonusBusy)return;
  if(my.length!==5||opp.length!==5){alert('Both contestants need five purchased songs. Restart the auction to try again.');return;}
- if(!aiToken){configureAI();if(!aiToken)return;}
+ if(!aiToken)return;
  const generation=aiMatchId;lockBonus(true);let prepared;try{prepared=await prepareBonusMatchups();}finally{if(generation===aiMatchId)lockBonus(false);}if(generation!==aiMatchId||prepared===null)return;bonusMatchups=prepared;
  match=0;myWins=0;oppWins=0;ties=0;judgingDone=false;judgingBusy=false;$('finalResult').classList.add('hidden');showStep(5);renderMatch();
 }
@@ -690,7 +688,7 @@ async function renderMatch(){
  if(d.winner==='A')myWins++;else if(d.winner==='B')oppWins++;else ties++;
  $('matchups').innerHTML=`<h2>Matchup ${match+1} of 5 · ${myWins}–${oppWins} (${ties} tied)</h2><div class="grid">${panel(d.songA,'Your song')}${panel(d.songB,'DJ Nova')}</div><div class="notice">${d.winner==='A'?'You win this matchup.':d.winner==='B'?'Nova wins this matchup.':'Tie.'} · Cloudflare judge 2.4.1</div>`;
  matchupMusic(a,b);match++;btn.textContent=match===5?'Show final result':'Next matchup →';
- }catch(e){if(generation===aiMatchId){$('matchups').textContent='Judging unavailable: '+e.message+'. Retry the same matchup. For HTTP 401, re-enter your access token using Private AI setup.';btn.textContent='Retry matchup';}}
+ }catch(e){if(generation===aiMatchId){$('matchups').textContent='Judging unavailable: '+e.message+'. Retry the same matchup. Sign in to the hosted game to use Cloudflare judging.';btn.textContent='Retry matchup';}}
  finally{if(generation===aiMatchId){judgingBusy=false;btn.disabled=false;}}
 }
 function nextMatch(){if(judgingDone){restart();return;}renderMatch();}
